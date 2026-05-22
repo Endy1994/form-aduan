@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Form Aduan Masyarakat</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --green-900: #0d3320;
+    --green-800: #145230;
+    --green-700: #1a6b3f;
+    --green-600: #2d8653;
+    --green-500: #3dab6a;
+    --green-100: #e6f4ed;
+    --green-50:  #f0faf5;
+    --gold:      #c9a84c;
+    --gold-light:#f5e9c8;
+    --gray-900:  #111827;
+    --gray-700:  #374151;
+    --gray-500:  #6b7280;
+    --gray-300:  #d1d5db;
+    --gray-100:  #f3f4f6;
+    --white:     #ffffff;
+    --radius:    12px;
+    --shadow:    0 4px 24px rgba(13,51,32,.10);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(160deg, #0d3320 0%, #1a6b3f 50%, #0d3320 100%);
+    min-height: 100vh;
+    padding: 40px 16px 60px;
+    color: var(--gray-900);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Background pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(61,171,106,.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(201,168,76,.10) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Batik-inspired geometric pattern */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeDown .6s ease both;
+  }
+
+  .logo-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--gold), #e8c060);
+    border-radius: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(201,168,76,.35);
+  }
+
+  .logo-wrapper svg { width: 38px; height: 38px; }
+
+  .header-kop {
+    font-family: 'Lora', serif;
+    font-size: 13px;
+    color: rgba(255,255,255,.65);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .header-title {
+    font-size: clamp(22px, 5vw, 30px);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .header-title span {
+    color: var(--gold);
+    font-style: italic;
+    font-family: 'Lora', serif;
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,.60);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .gold-line {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin: 14px auto 0;
+    border-radius: 2px;
+  }
+
+  /* Card form */
+  .card {
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255,255,255,.1);
+    overflow: hidden;
+    animation: fadeUp .6s .15s ease both;
+  }
+
+  .card-top {
+    background: linear-gradient(90deg, var(--green-900), var(--green-700));
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .card-top-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .card-top-text h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .card-top-text p {
+    font-size: 11px;
+    color: rgba(255,255,255,.60);
+    margin-top: 1px;
+  }
+
+  .form-body { padding: 28px; }
+
+  /* Field group */
+  .field {
+    margin-bottom: 20px;
+    animation: fadeUp .5s ease both;
+  }
+
+  .field:nth-child(1){ animation-delay: .10s }
+  .field:nth-child(2){ animation-delay: .15s }
+  .field:nth-child(3){ animation-delay: .20s }
+  .field:nth-child(4){ animation-delay: .25s }
+  .field:nth-child(5){ animation-delay: .30s }
+  .field:nth-child(6){ animation-delay: .35s }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-700);
+    margin-bottom: 7px;
+  }
+
+  label .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    background: var(--green-100);
+    color: var(--green-700);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  label .req {
+    color: #e53e3e;
+    margin-left: 2px;
+    font-size: 12px;
+  }
+
+  label .opt {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--gray-500);
+    margin-left: 4px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--gray-300);
+    border-radius: var(--radius);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: var(--gray-900);
+    background: var(--white);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--green-600);
+    box-shadow: 0 0 0 3px rgba(45,134,83,.12);
+    background: var(--green-50);
+  }
+
+  input::placeholder, textarea::placeholder { color: var(--gray-500); font-size: 13px; }
+
+  textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+  /* Select wrapper */
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '';
+    position: absolute;
+    right: 14px; top: 50%;
+    transform: translateY(-50%);
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--gray-500);
+    pointer-events: none;
+  }
+  select { padding-right: 36px; cursor: pointer; }
+  select option { font-size: 14px; }
+
+  /* Helper text */
+  .helper {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 5px;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    line-height: 1.5;
+  }
+
+  /* File upload */
+  .file-zone {
+    border: 2px dashed var(--gray-300);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .file-zone:hover, .file-zone.dragover {
+    border-color: var(--green-500);
+    background: var(--green-50);
+  }
+
+  .file-zone input[type="file"] {
+    position: absolute; inset: 0;
+    opacity: 0; cursor: pointer;
+    width: 100%; height: 100%;
+    padding: 0; border: none;
+  }
+
+  .file-icon {
+    width: 44px; height: 44px;
+    background: var(--green-100);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 10px;
+  }
+
+  .file-zone p.main { font-size: 13px; font-weight: 600; color: var(--gray-700); }
+  .file-zone p.sub  { font-size: 11px; color: var(--gray-500); margin-top: 3px; }
+  .file-zone .green { color: var(--green-600); text-decoration: underline; }
+
+  .file-preview {
+    display: none;
+    margin-top: 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .file-preview.visible { display: flex; }
+
+  .file-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--green-100);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--green-800);
+    max-width: 200px;
+  }
+
+  .file-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--gray-200);
+    margin: 24px 0;
+  }
+
+  /* Checkbox disclaimer */
+  .disclaimer {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 20px;
+  }
+
+  .disclaimer input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--green-700);
+    flex-shrink: 0;
+    margin-top: 1px;
+    cursor: pointer;
+  }
+
+  .disclaimer-text {
+    font-size: 12px;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+
+  .disclaimer-text strong { color: var(--gray-900); font-weight: 600; }
+
+  /* Submit button */
+  .btn-submit {
+    width: 100%;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, var(--green-700), var(--green-900));
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 16px rgba(13,51,32,.30);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-submit::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.08), transparent);
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(13,51,32,.35);
+  }
+
+  .btn-submit:active:not(:disabled) { transform: translateY(0); }
+
+  .btn-submit:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Success state */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 40px 28px;
+    animation: fadeUp .5s ease both;
+  }
+
+  .success-screen.visible { display: block; }
+
+  .success-icon {
+    width: 72px; height: 72px;
+    background: var(--green-100);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+  }
+
+  .success-screen h3 { font-size: 20px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .success-screen p  { font-size: 13px; color: var(--gray-500); line-height: 1.7; max-width: 320px; margin: 0 auto 20px; }
+
+  .ticket-id {
+    display: inline-block;
+    background: var(--green-100);
+    color: var(--green-800);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+    letter-spacing: .04em;
+  }
+
+  .btn-reset {
+    display: inline-block;
+    padding: 10px 22px;
+    background: transparent;
+    border: 1.5px solid var(--green-600);
+    border-radius: var(--radius);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--green-700);
+    cursor: pointer;
+    transition: background .15s;
+  }
+
+  .btn-reset:hover { background: var(--green-50); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 11px;
+    color: rgba(255,255,255,.40);
+    animation: fadeUp .6s .3s ease both;
+  }
+
+  /* Animations */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media(max-width: 480px) {
+    .form-body { padding: 20px 18px; }
+    .card-top  { padding: 14px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="logo-wrapper">
+      <svg viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M19 4L34 12V20C34 27.5 27.3 34.2 19 36C10.7 34.2 4 27.5 4 20V12L19 4Z" fill="#0d3320" stroke="#0d3320" stroke-width="1"/>
+        <path d="M19 8L30 14.5V20C30 25.8 25.3 31 19 32.5C12.7 31 8 25.8 8 20V14.5L19 8Z" fill="rgba(255,255,255,0.10)"/>
+        <path d="M14 19L17.5 22.5L24 15" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p class="header-kop">Layanan Pengaduan Resmi</p>
+    <h1 class="header-title">Form <span>Aduan Masyarakat</span></h1>
+    <p class="header-sub">Sampaikan laporan Anda dengan jujur dan bertanggung jawab. Setiap aduan akan ditindaklanjuti sesuai prosedur yang berlaku.</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <!-- Card -->
+  <div class="card">
+
+    <div class="card-top">
+      <div class="card-top-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+      <div class="card-top-text">
+        <h2>Formulir Aduan</h2>
+        <p>Isi semua kolom yang bertanda <span style="color:#f9c74f">*</span> wajib</p>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <div class="form-body" id="formBody">
+      <form id="aduanForm" novalidate>
+
+        <!-- 1. Nama -->
+        <div class="field">
+          <label>
+            <span class="num">1</span>
+            Nama Lengkap <span class="req">*</span>
+          </label>
+          <input type="text" id="nama" placeholder="Masukkan nama lengkap Anda" required autocomplete="name"/>
+        </div>
+
+        <!-- 2. NIM / Status -->
+        <div class="field">
+          <label>
+            <span class="num">2</span>
+            NIM / Status Pelapor <span class="req">*</span>
+          </label>
+          <div class="select-wrap" style="margin-bottom:8px">
+            <select id="statusPelapor">
+              <option value="" disabled selected>-- Pilih status Anda --</option>
+              <option value="mahasiswa">Mahasiswa Internal</option>
+              <option value="masyarakat">Masyarakat Umum</option>
+            </select>
+          </div>
+          <div id="nimField" style="display:none">
+            <input type="text" id="nim" placeholder="Masukkan NIM Anda (contoh: 2023010001)"/>
+          </div>
+          <p class="helper">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Pilih Mahasiswa Internal jika Anda terdaftar sebagai mahasiswa aktif. Pilih Masyarakat Umum jika bukan mahasiswa.
+          </p>
+        </div>
+
+        <!-- 3. No WA -->
+        <div class="field">
+          <label>
+            <span class="num">3</span>
+            Nomor WhatsApp <span class="req">*</span>
+          </label>
+          <input type="tel" id="noWa" placeholder="Contoh: 081234567890" required/>
+          <p class="helper">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.27 2 2 0 0 1 3.54 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.13 6.13l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Nomor aktif untuk tindak lanjut aduan oleh tim kami
+          </p>
+        </div>
+
+        <!-- 4. Pihak yang dituju -->
+        <div class="field">
+          <label>
+            <span class="num">4</span>
+            Pihak yang Dituju <span class="req">*</span>
+          </label>
+          <div class="select-wrap">
+            <select id="pihakDituju" required>
+              <option value="" disabled selected>-- Pilih pihak yang dituju --</option>
+              <option value="mahasiswa">Mahasiswa</option>
+              <option value="dosen">Dosen</option>
+              <option value="tendik">Tenaga Kependidikan (Tendik)</option>
+              <option value="lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div id="pihakLainField" style="display:none;margin-top:8px">
+            <input type="text" id="pihakLain" placeholder="Sebutkan pihak yang dituju..."/>
+          </div>
+        </div>
+
+        <!-- 5. Laporan Aduan -->
+        <div class="field">
+          <label>
+            <span class="num">5</span>
+            Laporan Aduan <span class="req">*</span>
+          </label>
+          <textarea id="laporan" placeholder="Tuliskan laporan aduan Anda secara jelas dan rinci. Sertakan waktu, tempat, dan kronologi kejadian..." required></textarea>
+          <p class="helper" id="charCount">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span id="charNum">0</span> karakter — minimal 30 karakter
+          </p>
+        </div>
+
+        <!-- 6. Bukti -->
+        <div class="field">
+          <label>
+            <span class="num">6</span>
+            Bukti Laporan <span class="opt">(opsional)</span>
+          </label>
+          <div class="file-zone" id="fileZone">
+            <input type="file" id="buktiFile" accept="image/*,.pdf,.doc,.docx" multiple/>
+            <div class="file-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2d8653" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" y1="3" x2="12" y2="15"/>
+              </svg>
+            </div>
+            <p class="main">Klik atau seret file ke sini</p>
+            <p class="sub">Foto, PDF, atau dokumen Word · Maks. 10MB per file</p>
+            <div class="file-preview" id="filePreview"></div>
+          </div>
+          <p class="helper">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            Bukti dapat berupa foto, screenshot, atau dokumen pendukung
+          </p>
+        </div>
+
+        <hr class="divider"/>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer">
+          <input type="checkbox" id="disclaimer" required/>
+          <p class="disclaimer-text">
+            <strong>Pernyataan Kejujuran:</strong> Saya menyatakan bahwa informasi yang saya sampaikan dalam laporan ini adalah benar dan dapat dipertanggungjawabkan. Saya memahami bahwa laporan palsu dapat dikenai sanksi sesuai ketentuan yang berlaku.
+          </p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-submit" id="btnSubmit" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+          Kirim Laporan Aduan
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Success -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1a6b3f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+      </div>
+      <h3>Laporan Berhasil Dikirim!</h3>
+      <div class="ticket-id" id="ticketId">ADU-2024-0001</div>
+      <p>Terima kasih telah menyampaikan aduan Anda. Tim kami akan menindaklanjuti laporan ini dan menghubungi Anda melalui WhatsApp yang telah dicantumkan.</p>
+      <button class="btn-reset" onclick="resetForm()">Kirim Aduan Lain</button>
+    </div>
+
+  </div>
+
+  <p class="footer">© 2025 Layanan Aduan Masyarakat · Semua laporan dijaga kerahasiaannya</p>
+
+</div>
+
+<script>
+  // Toggle NIM field
+  document.getElementById('statusPelapor').addEventListener('change', function(){
+    var nimField = document.getElementById('nimField');
+    nimField.style.display = this.value === 'mahasiswa' ? 'block' : 'none';
+  });
+
+  // Toggle pihak lain field
+  document.getElementById('pihakDituju').addEventListener('change', function(){
+    var lainField = document.getElementById('pihakLainField');
+    lainField.style.display = this.value === 'lainnya' ? 'block' : 'none';
+  });
+
+  // Char count
+  document.getElementById('laporan').addEventListener('input', function(){
+    document.getElementById('charNum').textContent = this.value.length;
+  });
+
+  // Disclaimer toggle submit
+  document.getElementById('disclaimer').addEventListener('change', function(){
+    document.getElementById('btnSubmit').disabled = !this.checked;
+  });
+
+  // File upload preview
+  document.getElementById('buktiFile').addEventListener('change', function(){
+    var preview = document.getElementById('filePreview');
+    preview.innerHTML = '';
+    if(this.files.length > 0){
+      preview.classList.add('visible');
+      Array.from(this.files).forEach(function(f){
+        var chip = document.createElement('div');
+        chip.className = 'file-chip';
+        chip.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg><span>' + f.name + '</span>';
+        preview.appendChild(chip);
+      });
+    } else {
+      preview.classList.remove('visible');
+    }
+  });
+
+  // Drag and drop
+  var zone = document.getElementById('fileZone');
+  zone.addEventListener('dragover', function(e){ e.preventDefault(); this.classList.add('dragover'); });
+  zone.addEventListener('dragleave', function(){ this.classList.remove('dragover'); });
+  zone.addEventListener('drop', function(e){
+    e.preventDefault();
+    this.classList.remove('dragover');
+    document.getElementById('buktiFile').files = e.dataTransfer.files;
+    document.getElementById('buktiFile').dispatchEvent(new Event('change'));
+  });
+
+  // Submit
+  document.getElementById('aduanForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    var nama   = document.getElementById('nama').value.trim();
+    var status = document.getElementById('statusPelapor').value;
+    var noWa   = document.getElementById('noWa').value.trim();
+    var pihak  = document.getElementById('pihakDituju').value;
+    var laporan = document.getElementById('laporan').value.trim();
+
+    if(!nama || !status || !noWa || !pihak || laporan.length < 30){
+      alert('Mohon lengkapi semua kolom wajib. Laporan aduan minimal 30 karakter.');
+      return;
+    }
+
+    // Simulate submit
+    var btn = document.getElementById('btnSubmit');
+    btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg> Mengirim...';
+    btn.disabled = true;
+
+    setTimeout(function(){
+      // Generate ticket ID
+      var now = new Date();
+      var ticket = 'ADU-' + now.getFullYear() + '-' + String(Math.floor(Math.random()*9000)+1000);
+      document.getElementById('ticketId').textContent = ticket;
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('successScreen').classList.add('visible');
+    }, 1800);
+  });
+
+  function resetForm(){
+    document.getElementById('aduanForm').reset();
+    document.getElementById('nimField').style.display = 'none';
+    document.getElementById('pihakLainField').style.display = 'none';
+    document.getElementById('filePreview').innerHTML = '';
+    document.getElementById('filePreview').classList.remove('visible');
+    document.getElementById('charNum').textContent = '0';
+    document.getElementById('btnSubmit').disabled = true;
+    document.getElementById('successScreen').classList.remove('visible');
+    document.getElementById('formBody').style.display = 'block';
+  }
+</script>
+</body>
+</html>
